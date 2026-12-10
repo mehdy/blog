@@ -1,0 +1,18 @@
+{{- /* Previous/next links between newsletter issues (posts tagged Newsletter), same language. */ -}}
+{{- if in (.Params.tags | default slice) "Newsletter" }}
+  {{- $issues := (where (where site.RegularPages "Section" "posts") "Params.tags" "intersect" (slice "Newsletter")).ByDate }}
+  {{- $idx := -1 }}
+  {{- range $i, $p := $issues }}{{ if eq $p.Permalink $.Permalink }}{{ $idx = $i }}{{ end }}{{ end }}
+  {{- $older := cond (gt $idx 0) (index $issues (sub $idx 1)) false }}
+  {{- $newer := cond (lt (add $idx 1) (len $issues)) (index $issues (add $idx 1)) false }}
+  {{- if or $older $newer }}
+<nav class="issue-nav" aria-label="{{ i18n "issues" }}">
+  {{- with $older }}
+  <a class="prev" href="{{ .RelPermalink }}" rel="prev"><small>{{ i18n "prevIssue" }}</small><strong>{{ .Title }}</strong>{{ with .Description }}<span>{{ . }}</span>{{ end }}</a>
+  {{- end }}
+  {{- with $newer }}
+  <a class="next" href="{{ .RelPermalink }}" rel="next"><small>{{ i18n "nextIssue" }}</small><strong>{{ .Title }}</strong>{{ with .Description }}<span>{{ . }}</span>{{ end }}</a>
+  {{- end }}
+</nav>
+  {{- end }}
+{{- end }}

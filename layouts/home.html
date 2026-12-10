@@ -5,7 +5,7 @@
   <section class="hero">
     <div>
       <p class="hello">{{ $hero.greeting }}</p>
-      <h1>{{ $hero.title | safeHTML }}</h1>
+      <h1>{{ $hero.title | replaceRE `([,.،])(\s|<|$)` `<span class="p">$1</span>$2` | safeHTML }}</h1>
       <p class="lead">{{ $hero.text | safeHTML }}</p>
       <div class="btns">
         <a class="btn primary" href="#posts">{{ i18n "readTheBlog" }} {{ partial "icon.html" "arrow" }}</a>

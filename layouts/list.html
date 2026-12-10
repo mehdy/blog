@@ -3,7 +3,7 @@
   <header class="list-head">
     {{- if eq .Kind "term" }}<span class="kicker">{{ i18n "tags" }}</span>{{ end }}
     <h1>{{ if eq .Kind "term" }}#{{ end }}{{ .Title }}</h1>
-    <p>{{ i18n "posts" (len .RegularPages) }}</p>
+    <p>{{ partial "num.html" (i18n "posts" (len .RegularPages)) }}</p>
   </header>
   <div class="grid">
     {{- range $i, $p := .RegularPages.ByDate.Reverse }}{{ partial "card.html" (dict "page" $p "i" $i) }}{{ end }}

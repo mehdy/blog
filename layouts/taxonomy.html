@@ -1,9 +1,9 @@
 {{- define "main" }}
 <div class="wrap">
-  <header class="list-head"><h1>{{ .Title }}</h1><p>{{ i18n "posts" (len site.RegularPages) }}</p></header>
+  <header class="list-head"><h1>{{ .Title }}</h1><p>{{ partial "num.html" (i18n "posts" (len site.RegularPages)) }}</p></header>
   <div class="tag-cloud">
     {{- range .Data.Terms.ByCount }}
-    <a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }} <span>{{ .Count }}</span></a>
+    <a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }} <span>{{ partial "num.html" .Count }}</span></a>
     {{- end }}
   </div>
 </div>

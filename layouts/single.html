@@ -15,13 +15,28 @@
   <figure class="post-cover"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Params.cover.alt }}" fetchpriority="high"></figure>
   {{- end }}
 
-  <div class="prose">
-    {{ .Content }}
+  {{- $h2 := 0 }}
+  {{- range .Fragments.HeadingsMap }}{{ if eq .Level 2 }}{{ $h2 = add $h2 1 }}{{ end }}{{ end }}
+  {{- $toc := ge $h2 3 }}
+  <div class="post-body{{ if $toc }} has-toc{{ end }}">
+    {{- if $toc }}
+    <nav class="toc" aria-label="{{ i18n "onThisPage" }}">
+      <details open data-toc>
+        <summary>{{ i18n "onThisPage" }}</summary>
+        {{ .TableOfContents }}
+      </details>
+    </nav>
+    {{- end }}
+    <div class="prose">
+      {{ .Content }}
+    </div>
   </div>
 
   {{- with .GetTerms "tags" }}
   <div class="tagrow">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</div>
   {{- end }}
+
+  {{- partial "issue-nav.html" . }}
 
   <div class="bio"><div class="in">
     {{- with resources.Get "images/avatar-face.jpg" }}{{ $a := .Fill "144x144 Top webp" }}<img src="{{ $a.RelPermalink }}" width="72" height="72" alt="">{{ end }}
