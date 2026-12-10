@@ -11,8 +11,6 @@ pagination:
 enableRobotsTXT: true
 
 services:
-  googleAnalytics:
-    id: G-BK5V8GNT5V
   disqus:
     shortname: mehdy
 
