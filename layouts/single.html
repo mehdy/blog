@@ -5,7 +5,7 @@
     <h1>{{ .Title }}</h1>
     {{- with .Description }}<p class="dek">{{ . }}</p>{{ end }}
     <div class="author">
-      {{- with resources.Get "images/avatar.jpg" }}{{ $a := .Fill "96x96 Top webp" }}<img src="{{ $a.RelPermalink }}" width="36" height="36" alt="">{{ end }}
+      {{- with resources.Get "images/avatar-face.jpg" }}{{ $a := .Fill "96x96 Top webp" }}<img src="{{ $a.RelPermalink }}" width="36" height="36" alt="">{{ end }}
       <span>{{ site.Params.author }}</span>
       <small>{{ partial "meta.html" . }}</small>
     </div>
@@ -24,7 +24,7 @@
   {{- end }}
 
   <div class="bio"><div class="in">
-    {{- with resources.Get "images/avatar.jpg" }}{{ $a := .Fill "144x144 Top webp" }}<img src="{{ $a.RelPermalink }}" width="72" height="72" alt="">{{ end }}
+    {{- with resources.Get "images/avatar-face.jpg" }}{{ $a := .Fill "144x144 Top webp" }}<img src="{{ $a.RelPermalink }}" width="72" height="72" alt="">{{ end }}
     <div><h4>{{ i18n "writtenBy" (dict "Name" site.Params.author) }}</h4><p>{{ i18n "bio" }}</p></div>
   </div></div>
 
