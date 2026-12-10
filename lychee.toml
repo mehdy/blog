@@ -2,7 +2,9 @@
 max_concurrency = 16
 timeout = 20
 max_retries = 2
-accept = ["200..=299", "429"]
+# 401/403/406: many sites block datacenter IPs; only report real breakage
+# (404, 410, DNS failures, timeouts).
+accept = ["200..=299", "401", "403", "406", "429"]
 
 exclude = [
   # Sites that block bots or need a login
