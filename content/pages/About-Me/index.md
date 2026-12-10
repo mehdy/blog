@@ -1,7 +1,7 @@
 ---
 title: "About Me"
 date: 2020-10-23T14:15:00+03:30
-lastmod: 2023-05-01T10:00:00+01:00
+lastmod: 2026-12-11T10:00:00+01:00
 showSocial: true
 cover:
     image: avatar.jpg
@@ -15,7 +15,8 @@ In my spare time, I'm mostly building software and contributing to open source s
 
 A brief history of my career so far.
 
-* Currently, I am the Tech Lead of Search & Discover team at [Epidemic Sound](https://www.epidemicsound.com) since April 2023.
+* Since June 2025, I have been a Software Engineer at Avanti Studios in Stockholm.
+* I was the Tech Lead of the Search & Discover team at [Epidemic Sound](https://www.epidemicsound.com) from April 2023 to May 2025.
 * I was a director of engineering at [Divar](https://divar.ir) from June 2021 to March 2023 and a software engineer since May 2020.
 * Formerly, I was working on **cloud storage** technologies and **databases** with different roles (software engineer, product manager and team leader) throughout the years at [Sotoon](https://sotoon.ir) (a.k.a Cafe Bazaar Cloud) from March 2017 to May 2020.
 * Worked on a private cloud infrastructure by developing and maintaining **Kubernetes** clusters at [Sotoon](https://sotoon.ir) (a.k.a Cafe Bazaar Cloud) from May 2016 to March 2017.
