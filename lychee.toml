@@ -14,6 +14,11 @@ exclude = [
   '^https?://(www\.)?freepik\.com',
   '^https?://tech\.cafebazaar\.ir',
   '^https?://virgool\.io',
+  '^https?://([a-z0-9-]+\.)?medium\.com',
+  '^https?://(www\.)?last\.fm',
+  # Share buttons (only work for a logged-in visitor)
+  '^https?://(www\.)?reddit\.com/submit',
+  '^https?://news\.ycombinator\.com/submitlink',
   # Third-party embeds
   '^https?://(www\.)?googletagmanager\.com',
   '^https?://[a-z]+\.disqus\.com',
