@@ -8,6 +8,11 @@ rssFullContent: true
 images:
   - images/avatar.jpg
 
+assets:
+  favicon: favicon.svg
+  theme_color: "#1F2328"
+  msapplication_TileColor: "#1F2328"
+
 ShowReadingTime: true
 ShowShareButtons: true
 comments: true
