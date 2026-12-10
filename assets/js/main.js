@@ -52,6 +52,28 @@ addEventListener("keydown", (e) => {
   if (link) { e.preventDefault(); location.href = link.href; }
 });
 
+// Persian digits on the Persian site.
+const digits = (s) => (document.documentElement.lang.startsWith("fa") ? String(s).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]) : String(s));
+
+// Table of contents: open beside the text on wide screens, folded on small ones; highlight the current section.
+const toc = document.querySelector("[data-toc]");
+if (toc) {
+  const wide = matchMedia("(min-width: 1240px)");
+  const sync = () => (toc.open = wide.matches);
+  sync();
+  wide.addEventListener("change", sync);
+  toc.addEventListener("click", (e) => { if (e.target.closest("a") && !wide.matches) toc.open = false; });
+  const links = new Map([...toc.querySelectorAll("a[href^='#']")].map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+  const heads = [...document.querySelectorAll(".prose h2[id], .prose h3[id]")].filter((h) => links.has(h.id));
+  const update = () => {
+    let current = heads[0];
+    for (const h of heads) if (h.getBoundingClientRect().top < 140) current = h;
+    links.forEach((a) => a.classList.toggle("on", a === links.get(current?.id)));
+  };
+  addEventListener("scroll", update, { passive: true });
+  update();
+}
+
 // Search page: fetch the index once, match every word against title, tags and text.
 const search = document.querySelector("[data-search]");
 if (search) {
@@ -81,7 +103,7 @@ if (search) {
       })
       .filter(Boolean)
       .sort((a, b) => b.score - a.score);
-    status.textContent = hits.length ? (hits.length === 1 ? search.dataset.one : search.dataset.other.replace("7", hits.length)) : search.dataset.empty;
+    status.textContent = hits.length ? digits(hits.length === 1 ? search.dataset.one : search.dataset.other.replace("7", hits.length)) : search.dataset.empty;
     list.innerHTML = hits
       .map(({ p }) => `<li><a href="${p.url}"><h3>${mark(p.title, words)}</h3><p>${p.date} · ${mark(p.summary, words)}</p></a></li>`)
       .join("");

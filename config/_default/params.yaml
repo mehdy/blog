@@ -1,4 +1,4 @@
-env: production # enables analytics in the built site
+env: production
 title: Mehdi Khoshnoodi
 description: Passionate about software engineering, startups and leadership.
 author: Mehdi Khoshnoodi

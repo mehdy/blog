@@ -1,0 +1,6 @@
+{{- /* Returns the string with Persian digits on the Persian site. */ -}}
+{{- $s := string . }}
+{{- if eq site.Language.Lang "fa" }}
+  {{- range $i, $d := slice "۰" "۱" "۲" "۳" "۴" "۵" "۶" "۷" "۸" "۹" }}{{ $s = replace $s (string $i) $d }}{{ end }}
+{{- end }}
+{{- return $s }}

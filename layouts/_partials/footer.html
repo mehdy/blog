@@ -1,7 +1,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-left">
-      <span>© {{ now.Year }} {{ site.Params.author }}</span>
+      <span>© {{ partial "num.html" now.Year }} {{ site.Params.author }}</span>
       {{- range site.Menus.footer }}
       <a href="{{ .URL | relLangURL }}">{{ .Name }}</a>
       {{- end }}

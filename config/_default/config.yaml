@@ -11,8 +11,6 @@ pagination:
 enableRobotsTXT: true
 
 services:
-  googleAnalytics:
-    id: G-BK5V8GNT5V
   disqus:
     shortname: mehdy
 
@@ -27,6 +25,10 @@ outputs:
     - JSON
 
 markup:
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3
+    ordered: false
   highlight:
     noClasses: false
     lineNumbersInTable: false
