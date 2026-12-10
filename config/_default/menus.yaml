@@ -1,25 +1,7 @@
 main:
-  - weight: 1
-    identifier: home
-    name: Home
-    url: /
-  - weight: 2
-    identifier: services
-    name: Services
-    url: /services/
-  - weight: 3
-    identifier: about
-    name: About Me
-    url: /about-me/
-  - weight: 4
-    identifier: tags
-    name: Tags
-    url: /tags/
-  - weight: 5
-    identifier: archives
-    name: Archives
-    url: /archives/
-  - weight: 6
-    identifier: search
-    name: Search
-    url: /search/
+  - { identifier: home, name: Blog, url: /, weight: 1 }
+  - { identifier: about, name: About, url: /about-me/, weight: 2 }
+  - { identifier: services, name: Services, url: /services/, weight: 3 }
+footer:
+  - { identifier: archives, name: Archives, url: /archives/, weight: 1 }
+  - { identifier: tags, name: Tags, url: /tags/, weight: 2 }

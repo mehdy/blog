@@ -2,8 +2,9 @@
 title: "دربارهٔ من"
 date: 2020-10-23T14:15:00+03:30
 lastmod: 2023-05-01T10:00:00+01:00
+showSocial: true
 cover:
-    image: avatar.jpg
+    image: avatar.fa.jpg
     alt: عکس مهدی خوشنودی
     relative: true
 ---

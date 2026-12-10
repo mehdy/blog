@@ -1,0 +1,5 @@
+{{- $lang := .Type | default "text" }}
+<div class="code">
+  <div class="code-head"><span>{{ $lang }}</span><button type="button" class="copy" data-copy data-label="{{ i18n "copy" }}" data-done="{{ i18n "copied" }}">{{ i18n "copy" }}</button></div>
+  {{- transform.Highlight .Inner $lang .Options }}
+</div>

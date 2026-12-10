@@ -1,0 +1,10 @@
+{{- define "main" }}
+<div class="wrap narrow">
+  <header class="list-head notfound">
+    <span class="code">404</span>
+    <h1>{{ i18n "notFound" }}</h1>
+    <p>{{ i18n "notFoundText" }}</p>
+    <p class="btns"><a class="btn dark" href="{{ site.Home.RelPermalink }}">{{ i18n "backHome" }}</a> <a class="btn outline" href="{{ (site.GetPage "/pages/search").RelPermalink }}">{{ i18n "search" }}</a></p>
+  </header>
+</div>
+{{- end }}

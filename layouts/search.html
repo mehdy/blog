@@ -1,0 +1,11 @@
+{{- define "main" }}
+<div class="wrap narrow">
+  <header class="list-head"><h1>{{ i18n "search" }}</h1></header>
+  <div class="search" data-search data-index="{{ site.Home.RelPermalink }}index.json" data-empty="{{ i18n "searchEmpty" }}" data-hint="{{ i18n "searchHint" }}" data-one="{{ i18n "posts" 1 }}" data-other="{{ i18n "posts" 7 }}">
+    <label class="sr-only" for="q">{{ i18n "search" }}</label>
+    <input id="q" type="search" placeholder="{{ .Params.placeholder | default (i18n "searchPlaceholder") }}" autocomplete="off" autofocus>
+    <p class="search-status" aria-live="polite">{{ i18n "searchHint" }}</p>
+    <ol class="results"></ol>
+  </div>
+</div>
+{{- end }}

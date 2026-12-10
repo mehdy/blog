@@ -1,0 +1,6 @@
+{{- /* Date · reading time, in the page's own language. */ -}}
+<span class="meta" dir="{{ site.Language.Direction | default "ltr" }}">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
+  <span class="dot" aria-hidden="true"></span>
+  {{ i18n "minRead" .ReadingTime }}
+</span>

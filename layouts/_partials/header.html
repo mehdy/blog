@@ -1,0 +1,28 @@
+{{- $current := . }}
+<header class="site-header">
+  <nav class="pill" aria-label="Main">
+    <a href="{{ site.Home.RelPermalink }}" class="mark" aria-label="{{ site.Title }}">{{ partial "symbol.html" "#fff" }}</a>
+    {{- range site.Menus.main }}
+      {{- $href := .URL | relLangURL }}
+      {{- $active := eq (urls.Parse $href).Path (urls.Parse $current.RelPermalink).Path }}
+      {{- if eq .Identifier "home" }}{{ $active = or $current.IsHome (eq $current.Section "posts") (eq $current.Kind "taxonomy") (eq $current.Kind "term") }}{{ end }}
+    <a href="{{ $href }}" class="nav{{ if $active }} on{{ end }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+    <span class="div" aria-hidden="true"></span>
+    {{- /* Language switch: the translation of this page, or the other language's home. */}}
+    {{- $other := "" }}
+    {{- range .Translations }}{{ $other = . }}{{ end }}
+    {{- if not $other }}
+      {{- range site.Home.Translations }}{{ $other = . }}{{ end }}
+    {{- end }}
+    {{- with $other }}
+    <a class="btn-icon lang" href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}" title="{{ i18n "otherLanguage" (dict "Name" .Language.Label) }}">{{ if eq .Language.Lang "fa" }}فا{{ else }}EN{{ end }}</a>
+    {{- end }}
+    {{- with site.GetPage "/pages/search" }}
+    <a class="btn-icon" href="{{ .RelPermalink }}" aria-label="{{ i18n "search" }}" title="{{ i18n "search" }} (/)">{{ partial "icon.html" "search" }}</a>
+    {{- end }}
+    <button class="btn-icon" type="button" data-theme-toggle aria-label="{{ i18n "toggleTheme" }}">
+      <span class="i-moon">{{ partial "icon.html" "moon" }}</span><span class="i-sun">{{ partial "icon.html" "sun" }}</span>
+    </button>
+  </nav>
+</header>

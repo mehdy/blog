@@ -1,0 +1,17 @@
+{{- /* figure: src alt caption title link target rel width height align class */ -}}
+{{- $src := .Get "src" }}
+{{- $res := .Page.Resources.GetMatch $src }}
+{{- $w := .Get "width" }}{{ $h := .Get "height" }}
+{{- if and $res (not $w) }}{{ with $res }}{{ if in (slice "image/jpeg" "image/png") .MediaType.Type }}{{ $w = .Width }}{{ $h = .Height }}{{ end }}{{ end }}{{ end }}
+{{- $classes := slice }}
+{{- if eq (.Get "align") "center" }}{{ $classes = $classes | append "center" }}{{ end }}
+{{- with .Get "class" }}{{ $classes = $classes | append . }}{{ end }}
+{{- with .Get "width" }}{{ $classes = $classes | append "sized" }}{{ end }}
+<figure{{ with $classes }} class="{{ delimit . " " }}"{{ end }}>
+  {{- with .Get "link" }}<a href="{{ . }}"{{ with $.Get "target" }} target="{{ . }}"{{ end }}{{ with $.Get "rel" }} rel="{{ . }}"{{ end }}>{{ end }}
+  <img src="{{ with $res }}{{ .RelPermalink }}{{ else }}{{ $src }}{{ end }}" alt="{{ with .Get "alt" }}{{ . }}{{ else }}{{ .Get "caption" | markdownify | plainify }}{{ end }}"{{ with $w }} width="{{ . }}"{{ end }}{{ with $h }} height="{{ . }}"{{ end }} loading="lazy" decoding="async">
+  {{- if .Get "link" }}</a>{{ end }}
+  {{- if or (.Get "title") (.Get "caption") }}
+  <figcaption>{{ with .Get "title" }}<strong>{{ . }}</strong> {{ end }}{{ .Get "caption" | markdownify }}</figcaption>
+  {{- end }}
+</figure>

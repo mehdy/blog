@@ -1,0 +1,16 @@
+{{- define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+<div class="wrap narrow">
+  <header class="list-head"><h1>{{ i18n "archives" }}</h1><p>{{ i18n "posts" (len $posts) }}</p></header>
+  {{- range $posts.GroupByDate "2006" }}
+  <section class="year">
+    <h2>{{ .Key }}</h2>
+    <ol>
+      {{- range .Pages }}
+      <li><a href="{{ .RelPermalink }}"><span class="t">{{ .Title }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time></a></li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+</div>
+{{- end }}

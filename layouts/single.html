@@ -1,0 +1,45 @@
+{{- define "main" }}
+<article class="post">
+  <header class="post-hero">
+    {{- with .Params.tags }}<a class="kicker" href="{{ (site.GetPage (printf "/tags/%s" (index . 0 | urlize))).RelPermalink }}">{{ index . 0 }}</a>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<p class="dek">{{ . }}</p>{{ end }}
+    <div class="author">
+      {{- with resources.Get "images/avatar.jpg" }}{{ $a := .Fill "96x96 Top webp" }}<img src="{{ $a.RelPermalink }}" width="36" height="36" alt="">{{ end }}
+      <span>{{ site.Params.author }}</span>
+      <small>{{ partial "meta.html" . }}</small>
+    </div>
+  </header>
+
+  {{- with partial "cover.html" (dict "page" . "size" "1600") }}
+  <figure class="post-cover"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Params.cover.alt }}" fetchpriority="high"></figure>
+  {{- end }}
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  {{- with .GetTerms "tags" }}
+  <div class="tagrow">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</div>
+  {{- end }}
+
+  <div class="bio"><div class="in">
+    {{- with resources.Get "images/avatar.jpg" }}{{ $a := .Fill "144x144 Top webp" }}<img src="{{ $a.RelPermalink }}" width="72" height="72" alt="">{{ end }}
+    <div><h4>{{ i18n "writtenBy" (dict "Name" site.Params.author) }}</h4><p>{{ i18n "bio" }}</p></div>
+  </div></div>
+
+  {{- if site.Config.Services.Disqus.Shortname }}
+  <section class="comments">{{ partial "disqus.html" . }}</section>
+  {{- end }}
+
+  <div class="wrap">
+    {{- $related := first 3 (site.RegularPages.Related .) }}
+    {{- if lt (len $related) 3 }}{{ $related = first 3 (where (where site.RegularPages "Section" "posts") "Permalink" "ne" .Permalink) }}{{ end }}
+    {{- with $related }}
+    <div class="sec-head"><div><h2>{{ i18n "keepReading" }}</h2></div></div>
+    <div class="grid">{{ range $i, $p := . }}{{ partial "card.html" (dict "page" $p "i" $i) }}{{ end }}</div>
+    {{- end }}
+    {{ partial "newsletter.html" (dict "title" (i18n "enjoyedThis") "text" (i18n "enjoyedThisText")) }}
+  </div>
+</article>
+{{- end }}

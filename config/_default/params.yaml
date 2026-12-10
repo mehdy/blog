@@ -1,76 +1,46 @@
-env: production # to enable google analytics, opengraph, twitter-cards and schema.
+env: production # enables analytics in the built site
 title: Mehdi Khoshnoodi
 description: Passionate about software engineering, startups and leadership.
 author: Mehdi Khoshnoodi
 
-rssFullContent: true
-
+# Default social-card image (relative to static/).
 images:
   - images/avatar.jpg
 
-assets:
-  favicon: favicon.svg
-  theme_color: "#1F2328"
-  msapplication_TileColor: "#1F2328"
+# Home page hero. The highlighted word is wrapped in <span class="grad">.
+hero:
+  greeting: Hey, I'm Mehdi —
+  title: I build software, teams and <span class="grad">companies</span>.
+  text: And I write about what I learn along the way&#58; engineering, startups, leadership and fighting fear. In English and فارسی.
 
-ShowReadingTime: true
-ShowShareButtons: true
-comments: true
-defaultTheme: auto
+newsletter:
+  name: Fear NOT
+  url: https://mehdy314.substack.com
 
-fuseOpts:
-  isCaseSensitive: false
-  ignoreLocation: true
-  threshold: 0.3
-  minMatchCharLength: 2
-  keys: ['title', 'summary', 'content']
-disableSpecial1stPost: true
+# Shown in the footer (footer: true) and on the About page (all of them).
+social:
+  - { name: GitHub, url: "https://github.com/mehdy", footer: true }
+  - { name: Mastodon, url: "https://hachyderm.io/@mehdy", footer: true, me: true }
+  - { name: LinkedIn, url: "https://www.linkedin.com/in/mehdy314", footer: true }
+  - { name: Goodreads, url: "https://www.goodreads.com/user/show/33466886-mehdi-khoshnoodi", footer: true }
+  - { name: Instagram, url: "https://www.instagram.com/mehdy314", footer: true }
+  - { name: Twitter, url: "https://twitter.com/mehdy314" }
+  - { name: Facebook, url: "https://www.facebook.com/mehdy314" }
+  - { name: Stack Overflow, url: "https://stackoverflow.com/users/3654352/mehdy" }
+  - { name: Telegram, url: "https://t.me/mehdyK" }
+  - { name: Substack, url: "https://mehdy314.substack.com" }
+  - { name: Medium, url: "https://mehdy.medium.com" }
+  - { name: DEV, url: "https://dev.to/mehdy" }
+  - { name: Last.fm, url: "https://www.last.fm/user/mehdypi" }
+  - { name: Spotify, url: "https://open.spotify.com/user/1270583647" }
+  - { name: SoundCloud, url: "https://soundcloud.com/mehdy314" }
+  - { name: Keybase, url: "https://keybase.io/mehdy" }
+  - { name: Matrix, url: "https://matrix.to/#/@mehdy314:matrix.org" }
 
-homeInfoParams:
-  Title: Mehdi Khoshnoodi
-  Content: Passionate about software engineering, startups and leadership.
+email: mehdy.khoshnoody+blog@gmail.com
 
-socialIcons:
-  - name: twitter
-    url: https://twitter.com/mehdy314
-  - name: instagram
-    url: https://www.instagram.com/mehdy314
-  - name: facebook
-    url: https://www.facebook.com/mehdy314
-  - name: mastodon
-    url: https://hachyderm.io/@mehdy
-
-  - name: stackoverflow
-    url: https://stackoverflow.com/users/3654352/mehdy
-  - name: github
-    url: https://github.com/mehdy
-  - name: linkedin
-    url: https://www.linkedin.com/in/mehdy314
-
-  - name: telegram
-    url: https://t.me/mehdyK
-  - name: substack
-    url: https://mehdy314.substack.com
-  - name: medium
-    url: https://mehdy.medium.com
-  - name: dev
-    url: https://dev.to/mehdy
-  - name: goodreads
-    url: https://www.goodreads.com/user/show/33466886-mehdi-khoshnoodi
-
-  - name: lastfm
-    url: https://www.last.fm/user/mehdypi
-  - name: spotify
-    url: https://open.spotify.com/user/1270583647
-  - name: soundcloud
-    url: https://soundcloud.com/mehdy314
-
-  - name: keybase
-    url: https://keybase.io/mehdy
-  - name: matrix
-    url: https://matrix.to/#/@mehdy314:matrix.org
-
-  - name: rss
-    url: https://mehdy.me/en/index.xml
-  - name: email
-    url: mailto:mehdy.khoshnoody+blog@gmail.com
+# Extra rel="me" verification links (Mastodon).
+relMe:
+  - https://mastodon.social/@mehdy314
+  - https://fosstodon.org/@mehdy
+  - https://hachyderm.io/@mehdy

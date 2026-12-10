@@ -1,0 +1,21 @@
+{{- /* Context: dict "page" Page "i" index (for placeholder tones) */ -}}
+{{- $p := .page }}
+{{- $lang := $p.Language.Lang }}
+{{- $foreign := ne $lang site.Language.Lang }}
+{{- $img := partial "cover.html" (dict "page" $p "size" "720x450") }}
+{{- $tones := slice "t1" "t2" "t3" "t4" }}
+<a class="card" href="{{ $p.RelPermalink }}" data-lang="{{ $lang }}" data-tags="{{ delimit ($p.Params.tags | default slice) "|" }}"{{ if $foreign }} lang="{{ $lang }}" dir="{{ $p.Language.Direction | default "ltr" }}"{{ end }}>
+  <div class="thumb{{ if not $img }} ph {{ index $tones (mod .i 4) }}{{ end }}">
+    {{- with $img }}
+    <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy" decoding="async">
+    {{- else }}
+    {{ partial "symbol.html" "rgba(255,255,255,.88)" }}
+    {{- end }}
+  </div>
+  <div class="body">
+    {{- with $p.Params.tags }}<span class="tag">{{ index . 0 }}</span>{{ end }}
+    <h3>{{ $p.Title }}</h3>
+    <p>{{ with $p.Description }}{{ . }}{{ else }}{{ $p.Summary | plainify | strings.Truncate 120 }}{{ end }}</p>
+    {{- partial "meta.html" $p }}
+  </div>
+</a>

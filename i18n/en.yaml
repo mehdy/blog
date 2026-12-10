@@ -1,0 +1,40 @@
+latest: Latest
+latestSub: Fresh from the blog.
+moreWriting: More writing
+moreWritingSub: Notes, stories and tutorials.
+keepReading: Keep reading
+all: All
+readTheBlog: Read the blog
+subscribeTo: Subscribe to {{ .Name }}
+newsletterKicker: The newsletter
+newsletterText: Letters about books, investing and startups, and building things even when you're scared.
+enjoyedThis: Enjoyed this?
+enjoyedThisText: Get the next letter in your inbox.
+yourEmail: Your email
+subscribe: Subscribe
+minRead:
+  one: "{{ .Count }} min read"
+  other: "{{ .Count }} min read"
+writtenBy: Written by {{ .Name }}
+bio: Engineer and founder. Writing about software, startups and leadership since 2017.
+search: Search
+searchPlaceholder: Search posts…
+searchEmpty: Nothing found. Try another word.
+searchHint: Type to search all posts.
+toggleTheme: Toggle dark mode
+otherLanguage: Read in {{ .Name }}
+archives: Archives
+tags: Tags
+posts:
+  one: "{{ .Count }} post"
+  other: "{{ .Count }} posts"
+notFound: Page not found
+notFoundText: The page you're looking for doesn't exist or has moved.
+backHome: Back home
+elsewhere: Elsewhere
+skip: Skip to content
+copy: Copy
+copied: Copied
+updated: Updated
+previous: Previous
+next: Next

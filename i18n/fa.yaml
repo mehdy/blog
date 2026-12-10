@@ -1,0 +1,40 @@
+latest: تازه‌ترین
+latestSub: تازه از وبلاگ.
+moreWriting: نوشته‌های دیگر
+moreWritingSub: یادداشت‌ها، داستان‌ها و آموزش‌ها.
+keepReading: ادامه بخوانید
+all: همه
+readTheBlog: خواندن وبلاگ
+subscribeTo: عضویت در {{ .Name }}
+newsletterKicker: خبرنامه
+newsletterText: نامه‌هایی دربارهٔ کتاب، سرمایه‌گذاری و استارتاپ، و ساختن حتی وقتی می‌ترسیم.
+enjoyedThis: خوشتان آمد؟
+enjoyedThisText: نامهٔ بعدی را در ایمیلتان بگیرید.
+yourEmail: ایمیل شما
+subscribe: عضویت
+minRead:
+  one: "{{ .Count }} دقیقه مطالعه"
+  other: "{{ .Count }} دقیقه مطالعه"
+writtenBy: نوشتهٔ {{ .Name }}
+bio: مهندس و بنیان‌گذار. از ۲۰۱۷ دربارهٔ نرم‌افزار، استارتاپ و راهبری می‌نویسم.
+search: جستجو
+searchPlaceholder: جستجو در نوشته‌ها…
+searchEmpty: چیزی پیدا نشد. کلمهٔ دیگری امتحان کنید.
+searchHint: برای جستجو در همهٔ نوشته‌ها تایپ کنید.
+toggleTheme: تغییر حالت تاریک
+otherLanguage: خواندن به {{ .Name }}
+archives: آرشیو
+tags: تگ‌ها
+posts:
+  one: "{{ .Count }} نوشته"
+  other: "{{ .Count }} نوشته"
+notFound: صفحه پیدا نشد
+notFoundText: صفحه‌ای که دنبالش هستید وجود ندارد یا جابه‌جا شده.
+backHome: بازگشت به خانه
+elsewhere: جاهای دیگر
+skip: رفتن به محتوا
+copy: کپی
+copied: کپی شد
+updated: به‌روزشده
+previous: قبلی
+next: بعدی

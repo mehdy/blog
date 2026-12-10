@@ -1,0 +1,7 @@
+{{- /* spotify: type id [width] [height] — named or positional */ -}}
+{{- $type := .Get "type" | default (.Get 0) }}
+{{- $id := .Get "id" | default (.Get 1) }}
+{{- $height := .Get "height" | default (.Get 3) | default "152" }}
+<div class="embed spotify">
+  <iframe src="https://open.spotify.com/embed/{{ $type }}/{{ $id }}" width="100%" height="{{ $height }}" frameborder="0" loading="lazy" allow="encrypted-media; clipboard-write" title="Spotify {{ $type }}"></iframe>
+</div>
