@@ -1,8 +1,8 @@
 en:
   weight: 1
-  languageName: English
+  label: English
 fa:
   weight: 2
-  languageName: فارسی
-  languagedirection: rtl
+  label: فارسی
+  direction: rtl
   title: مهدی خوشنودی

@@ -3,19 +3,20 @@ title: Mehdi Khoshnoodi
 
 defaultContentLanguageInSubdir: true
 defaultContentLanguage: en
-languageCode: en
-languageName: English
+locale: en
 
 theme: PaperMod
 
 pagination:
   pagerSize: 10
 
-googleAnalytics: G-BK5V8GNT5V
-
 enableRobotsTXT: true
 
-disqusShortname: mehdy
+services:
+  googleAnalytics:
+    id: G-BK5V8GNT5V
+  disqus:
+    shortname: mehdy
 
 minify:
   disableXML: true
