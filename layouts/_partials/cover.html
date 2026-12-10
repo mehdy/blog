@@ -1,0 +1,21 @@
+{{- /*
+  Returns the processed cover image of a page, or nil.
+  Context: dict "page" Page "size" "WxH" (Fill) or "W" (Resize width).
+*/ -}}
+{{- $page := .page }}
+{{- $out := false }}
+{{- with $page.Params.cover.image }}
+  {{- with $page.Resources.GetMatch . }}
+    {{- if in (slice "image/jpeg" "image/png" "image/webp") .MediaType.Type }}
+      {{- if in $.size "x" }}
+        {{- $out = .Fill (printf "%s Center webp q82" $.size) }}
+      {{- else }}
+        {{- $w := int $.size }}
+        {{- if gt .Width $w }}{{ $out = .Resize (printf "%dx webp q85" $w) }}{{ else }}{{ $out = .Process "webp q88" }}{{ end }}
+      {{- end }}
+    {{- else }}
+      {{- $out = . }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- return $out }}

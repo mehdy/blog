@@ -1,0 +1,64 @@
+{{- define "main" }}
+{{- $hero := site.Params.hero }}
+{{- $nl := site.Params.newsletter }}
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <p class="hello">{{ $hero.greeting }}</p>
+      <h1>{{ $hero.title | safeHTML }}</h1>
+      <p class="lead">{{ $hero.text | safeHTML }}</p>
+      <div class="btns">
+        <a class="btn primary" href="#posts">{{ i18n "readTheBlog" }} {{ partial "icon.html" "arrow" }}</a>
+        <a class="btn ghost" href="#newsletter">{{ i18n "subscribeTo" (dict "Name" $nl.name) }}</a>
+      </div>
+    </div>
+    {{- with resources.Get "images/avatar.jpg" }}
+    {{- $img := .Fill "600x720 Top webp q82" }}
+    <div class="portrait"><img src="{{ $img.RelPermalink }}" width="300" height="360" alt="{{ site.Params.author }}" fetchpriority="high"></div>
+    {{- end }}
+  </section>
+
+  {{- /* Posts from every language, newest first. */}}
+  {{- $all := slice }}
+  {{- range hugo.Sites }}{{ $all = $all | append (where .RegularPages "Section" "posts") }}{{ end }}
+  {{- $all = sort $all "Date" "desc" }}
+  {{- $mine := where site.RegularPages "Section" "posts" }}
+  {{- $featured := index $mine 0 }}
+
+  {{- with $featured }}
+  <div class="sec-head"><div><h2>{{ i18n "latest" }}</h2><p>{{ i18n "latestSub" }}</p></div></div>
+  {{- $img := partial "cover.html" (dict "page" . "size" "1200x900") }}
+  <a class="feature{{ if not $img }} no-img{{ end }}" href="{{ .RelPermalink }}">
+    {{- with $img }}<div class="img"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt=""></div>{{ end }}
+    <div class="body">
+      {{- with .Params.tags }}<span class="kicker">{{ index . 0 }}</span>{{ end }}
+      <h3>{{ .Title }}</h3>
+      <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | strings.Truncate 180 }}{{ end }}</p>
+      {{ partial "meta.html" . }}
+    </div>
+  </a>
+  {{- end }}
+
+  {{- $rest := slice }}
+  {{- range $all }}{{ if ne . $featured }}{{ $rest = $rest | append . }}{{ end }}{{ end }}
+  <div class="sec-head" id="posts">
+    <div><h2>{{ i18n "moreWriting" }}</h2><p>{{ i18n "moreWritingSub" }}</p></div>
+    <div class="chips" role="group" data-filters>
+      <button type="button" class="on" data-f="all">{{ i18n "all" }}</button>
+      {{- if where $rest "Params.tags" "intersect" (slice "Newsletter") }}
+      <button type="button" data-f="tag:Newsletter">Newsletter</button>
+      {{- end }}
+      {{- range hugo.Sites }}
+      <button type="button" data-f="lang:{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</button>
+      {{- end }}
+    </div>
+  </div>
+  <div class="grid" data-grid>
+    {{- range $i, $p := $rest }}
+    {{ partial "card.html" (dict "page" $p "i" $i) }}
+    {{- end }}
+  </div>
+
+  {{ partial "newsletter.html" (dict "title" $nl.name "text" (i18n "newsletterText")) }}
+</div>
+{{- end }}

@@ -20,8 +20,6 @@ jobs:
       HUGO_VERSION: 0.170.1
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
 
       - name: Install Hugo
         run: |

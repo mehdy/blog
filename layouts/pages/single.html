@@ -1,0 +1,21 @@
+{{- define "main" }}
+<article class="page">
+  <header class="post-hero">
+    {{- with partial "cover.html" (dict "page" . "size" "320x320") }}
+    <img class="page-avatar" src="{{ .RelPermalink }}" width="160" height="160" alt="{{ $.Params.cover.alt }}">
+    {{- end }}
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<p class="dek">{{ . }}</p>{{ end }}
+  </header>
+  <div class="prose">
+    {{ .Content }}
+    {{- if .Params.showSocial }}
+    <h2>{{ i18n "elsewhere" }}</h2>
+    <ul class="elsewhere">
+      {{- range site.Params.social }}<li><a href="{{ .url }}"{{ if .me }} rel="me"{{ end }}>{{ .name }}</a></li>{{ end }}
+      <li><a href="mailto:{{ site.Params.email }}">Email</a></li>
+    </ul>
+    {{- end }}
+  </div>
+</article>
+{{- end }}

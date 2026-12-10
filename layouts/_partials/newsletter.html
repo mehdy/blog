@@ -1,0 +1,14 @@
+{{- /* Context: dict "title" "text". Subscribing opens Substack with the email prefilled. */ -}}
+{{- $nl := site.Params.newsletter }}
+<section class="news" id="newsletter">
+  <div>
+    <span class="kicker">{{ i18n "newsletterKicker" }}</span>
+    <h2>{{ .title }}</h2>
+    <p>{{ .text }}</p>
+  </div>
+  <form action="{{ $nl.url }}/subscribe" method="get" target="_blank" rel="noopener">
+    <label class="sr-only" for="nl-email">{{ i18n "yourEmail" }}</label>
+    <input id="nl-email" type="email" name="email" placeholder="{{ i18n "yourEmail" }}" required autocomplete="email" dir="ltr">
+    <button type="submit">{{ i18n "subscribe" }}</button>
+  </form>
+</section>

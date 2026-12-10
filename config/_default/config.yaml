@@ -5,8 +5,6 @@ defaultContentLanguageInSubdir: true
 defaultContentLanguage: en
 locale: en
 
-theme: PaperMod
-
 pagination:
   pagerSize: 10
 
@@ -27,6 +25,14 @@ outputs:
     - HTML
     - RSS
     - JSON
+
+markup:
+  highlight:
+    noClasses: false
+    lineNumbersInTable: false
+  goldmark:
+    renderer:
+      unsafe: false
 
 permalinks:
   posts: /posts/:year/:month/:slug/
