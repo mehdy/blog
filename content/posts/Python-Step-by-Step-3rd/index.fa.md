@@ -4,7 +4,7 @@ date: 2019-01-01
 lastmod: 2020-10-19T10:10:00+03:30
 tags: ['پایتون', 'آموزش']
 cover:
-    image: python-step-by-step-3rd.png
+    image: python-step-by-step-3rd.fa.png
     alt: آموزش گام به گام پایتون - قسمت سوم - داده ساختارها
     relative: true
 ---

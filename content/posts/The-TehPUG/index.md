@@ -31,6 +31,6 @@ I don't remember exactly when, but at a point I decided to run an mentorship pro
 
 ### The Battlefield
 
-So far until now I have "[The talks](#the-talks)" that has been good but it just helps the meetup sessions be better, and a "[failed program](#the-mentorship-program)". So I thought of an idea to integrate the people more with TehPUG and each other. I call it "**[Battlefield](/posts/2017/05/the-battlefield/)**". I'll write a detailed post about it soon.
+So far until now I have "[The talks](#the-talks)" that has been good but it just helps the meetup sessions be better, and a "[failed program](#the-mentorship-program)". So I thought of an idea to integrate the people more with TehPUG and each other. I call it "**[Battlefield]({{< ref "/posts/The-Battlefield" >}})**". I'll write a detailed post about it soon.
 
 I'd be happy if you let me know what do you think.

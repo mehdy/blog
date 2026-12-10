@@ -4,7 +4,7 @@ date: 2020-11-02T20:40:00+03:30
 lastmod: 2020-11-02T20:40:00+03:30
 tags: ['توییتر', 'شبکه‌های اجتماعی', 'خلاقیت', 'کار عمیق']
 cover:
-    image: bitter-taste-of-twitter-cover.jpg
+    image: bitter-taste-of-twitter-cover.fa.jpg
     alt: توییتر مرده
     relative: true
 ---

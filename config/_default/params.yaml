@@ -12,6 +12,13 @@ ShowReadingTime: true
 ShowShareButtons: true
 comments: true
 defaultTheme: auto
+
+fuseOpts:
+  isCaseSensitive: false
+  ignoreLocation: true
+  threshold: 0.3
+  minMatchCharLength: 2
+  keys: ['title', 'summary', 'content']
 disableSpecial1stPost: true
 
 homeInfoParams:

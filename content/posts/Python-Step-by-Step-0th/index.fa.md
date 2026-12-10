@@ -4,7 +4,7 @@ date: 2018-01-22
 lastmod: 2020-10-19T10:10:00+03:30
 tags: ['پایتون', 'آموزش']
 cover:
-    image: python-step-by-step-0th.png
+    image: python-step-by-step-0th.fa.png
     alt: آموزش گام به گام پایتون - قسمت صفرم - معرفی پایتون
     relative: true
 ---

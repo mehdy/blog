@@ -4,7 +4,7 @@ date: 2018-04-07
 lastmod: 2020-10-19T10:10:00+03:30
 tags: ['پایتون', 'آموزش']
 cover:
-    image: python-step-by-step-2nd.png
+    image: python-step-by-step-2nd.fa.png
     alt: آموزش گام به گام پایتون - قسمت دوم - تغییر مسیر برنامه
     relative: true
 ---

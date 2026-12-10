@@ -8,7 +8,7 @@ tags: ['Blogging', 'Personal', 'Newsletter']
 
 Hi!
 
-As you know I’m very new to publishing this newsletter. I’ve been posting content recommendations on my [Telegram channel](https://t.me/mehdyK), [Twitter](https://twitter.com/mehdy314), [Mastodon](https://hackyderm.io/@mehdy), and, [LinkedIn](https://linkedin.com/in/mehdy314) and I was planning on republishing mostly each week’s content as an issue for this newsletter.
+As you know I’m very new to publishing this newsletter. I’ve been posting content recommendations on my [Telegram channel](https://t.me/mehdyK), [Twitter](https://twitter.com/mehdy314), [Mastodon](https://hachyderm.io/@mehdy), and, [LinkedIn](https://linkedin.com/in/mehdy314) and I was planning on republishing mostly each week’s content as an issue for this newsletter.
 
 I’m not still sure whether it’s a good idea or not. I’m thinking about it and I’ll keep you posted as well. Meanwhile, I’d be happy to get your advice. What do you think?
 

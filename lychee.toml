@@ -1,0 +1,22 @@
+# Link checker config, used by .github/workflows/links.yml
+max_concurrency = 16
+timeout = 20
+max_retries = 2
+accept = ["200..=299", "429"]
+
+exclude = [
+  # Sites that block bots or need a login
+  '^https?://(www\.)?linkedin\.com',
+  '^https?://(www\.)?(twitter|x)\.com',
+  '^https?://(www\.)?instagram\.com',
+  '^https?://(www\.)?facebook\.com',
+  '^https?://(www\.)?investing\.com',
+  '^https?://(www\.)?freepik\.com',
+  '^https?://tech\.cafebazaar\.ir',
+  '^https?://virgool\.io',
+  # Third-party embeds
+  '^https?://(www\.)?googletagmanager\.com',
+  '^https?://[a-z]+\.disqus\.com',
+]
+
+exclude_path = ['public/en/index\.json', 'public/fa/index\.json']

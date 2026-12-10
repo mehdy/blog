@@ -9,7 +9,7 @@ cover:
     relative: true
 ---
 
-Battlefield is a project that I've started in [TehPUG](http://tehpug.ir). you can read the story behind it and see how I decided to start this project [here](/posts/2017/05/the-tehpug/).
+Battlefield is a project that I've started in [TehPUG](http://tehpug.ir). you can read the story behind it and see how I decided to start this project [here]({{< ref "/posts/The-TehPUG" >}}).
 
 So far till now I experienced some projects and activities that didn't work out as I expected. I asked my self what are the requirements to activate and motivate TehPUG. I came up with a few answers...
 

@@ -17,7 +17,7 @@ There are lots of conventions and tools to enhance git usage with the concept of
 
 - [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) or just google "semantic commits"
 - [Git Flow](https://nvie.com/posts/a-successful-git-branching-model/) (If you liked this one, be sure to check out [the cheat sheet](https://danielkummer.github.io/git-flow-cheatsheet/) as well)
-- [Gitlab Flow](https://docs.gitlab.com/ee/topics/gitlab_flow.html)
+- [Gitlab Flow](https://web.archive.org/web/20210122174602/https://docs.gitlab.com/ee/topics/gitlab_flow.html)
 
 Now let's think about why did people come up with these ideas in the first place? What are the problems they're trying to solve? And why don't some of the largest open-source projects, like [Linux](https://git.kernel.org/) and [Kubernetes](https://github.com/kubernetes/kubernetes), use them?
 

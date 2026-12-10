@@ -4,7 +4,7 @@ date: 2019-05-07
 lastmod: 2020-10-19T10:10:00+03:30
 tags: ['پایتون', 'آموزش']
 cover:
-    image: python-step-by-step-4th.png
+    image: python-step-by-step-4th.fa.png
     alt: آموزش گام به گام پایتون - قسمت چهارم - توابع
     relative: true
 ---

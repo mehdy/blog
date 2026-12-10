@@ -19,3 +19,7 @@ main:
     identifier: archives
     name: Archives
     url: /archives/
+  - weight: 6
+    identifier: search
+    name: Search
+    url: /search/
