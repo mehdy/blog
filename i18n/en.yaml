@@ -16,7 +16,7 @@ minRead:
   one: "{{ .Count }} min read"
   other: "{{ .Count }} min read"
 writtenBy: Written by {{ .Name }}
-bio: Engineer and founder. Writing about software, startups and leadership since 2017.
+bio: Software engineer in Stockholm. Writing about software, startups and leadership.
 search: Search
 searchPlaceholder: Search posts…
 searchEmpty: Nothing found. Try another word.
